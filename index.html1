@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriel Okwiri Odhiambo | Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:radial-gradient(#cbd5e1 1px,#eef2f7 1px) 0 0/24px 24px;color:#111827;display:flex;min-height:100vh}
+.side{width:240px;background:linear-gradient(180deg,#0b1c36,#15325e);color:#fff;padding:20px 14px;position:fixed;height:100vh;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;z-index:99}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-weight:700;font-size:14px}
+.go{background:#eab308;color:#0f2544;padding:8px 10px;border-radius:8px;font-weight:800}
+.nav{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;color:#e2e8f0;margin-bottom:4px}
+.nav.on,.nav:hover{background:#1e3a6e;color:#fff}
+.main{flex:1;margin-left:240px;padding:16px;max-width:1000px}
+.top{background:#fff;padding:12px 16px;border-radius:12px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mbtn{display:none;background:#f1f5f9;border:none;padding:6px 10px;border-radius:6px;font-size:18px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0f2544,#1d4ed8);color:#fff;padding:22px;border-radius:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero h1{font-size:20px;margin-bottom:4px}
+.hero p{font-size:13px;color:#cbd5e1;margin-bottom:14px}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#eab308;color:#111;border:none;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
+.btn-w{background:#fff;color:#0f2544;border:none;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
+.bsm{background:#f8fafc;border:1px solid #e2e8f0;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;color:#111827;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat,.box{background:#fff;border:1px solid #e2e8f0;padding:16px;border-radius:12px;margin-bottom:16px}
+.stat{margin-bottom:0;padding:14px}
+.stat small{font-size:11px;color:#64748b;font-weight:700;display:block;margin-bottom:4px}
+.stat strong{font-size:20px}
+.bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:600;margin:3px}
+.row{border:1px solid #e2e8f0;padding:10px 12px;border-radius:8px;margin-bottom:8px;background:#fafcff}
+.row strong{display:block;font-size:14px}
+.row span{font-size:12px;color:#64748b}
+.item{border:1px solid #e2e8f0;border-left:4px solid #1d4ed8;padding:12px;border-radius:8px;margin-bottom:8px;background:#fafcff}
+.itop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.item h4{font-size:14px}
+.item p{font-size:13px;color:#64748b;line-height:1.4}
+.pill{background:#e0e7ff;color:#1e3a8a;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.att-img{max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;border:1px solid #e2e8f0;display:block}
+.att-bar{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:200;padding:16px}
+.mod.open{display:flex}
+.mbox{background:#fff;padding:18px;border-radius:12px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto}
+.mbox input,.mbox select,.mbox textarea{width:100%;padding:9px;border:1px solid #e2e8f0;border-radius:6px;margin:6px 0;font-size:13px}
+.flabel{font-size:12px;color:#0f2544;display:block;margin-top:8px;font-weight:700}
+footer{text-align:center;font-size:12px;color:#64748b;margin-top:16px}
+@media(max-width:768px){.side{transform:translateX(-100%)}.side.open{transform:translateX(0)}.main{margin-left:0}.mbtn{display:inline-block}}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+<div>
+<div class="brand"><span class="go">GO</span><span>Programming Portfolio</span></div>
+<div class="nav on" onclick="go('overview',this)">⊞ Overview</div>
+<div class="nav" onclick="go('projects',this)">⌘ Coding Projects</div>
+<div class="nav" onclick="go('assignments',this)">📄 Lab Assignments</div>
+<div class="nav" onclick="go('documents',this)">📁 Images & Documents</div>
+<div class="nav" onclick="go('certificates',this)">♜ Certifications</div>
+</div>
+<div style="font-size:12px;color:#94a3b8">Multimedia University of Kenya</div>
+</aside>
+<main class="main">
+<div class="top">
+<div style="display:flex;align-items:center;gap:10px">
+<button class="mbtn" onclick="document.getElementById('side').classList.toggle('open')">☰</button>
+<strong id="ptitle">Overview</strong>
+</div>
+<strong style="font-size:13px">Gabriel Okwiri Odhiambo</strong>
+</div>
+<div id="v-over">
+<div class="hero">
+<div>
+<h1>Welcome back, Gabriel Okwiri Odhiambo 👋</h1>
+<p>CIT-222-075/2026 · Bachelor of Science in Computer Technology</p>
+<div class="hbtns">
+<button class="btn" onclick="pop('project')">+ Add coding project</button>
+<button class="btn-w" onclick="pop('document')">📎 Import Image / PDF</button>
+</div>
+</div>
+</div>
+<div class="grid">
+<div class="stat"><small>CODING PROJECTS</small><strong id="cp">2</strong></div>
+<div class="stat"><small>LAB ASSIGNMENTS</small><strong id="ca">2</strong></div>
+<div class="stat"><small>DOCS & IMAGES</small><strong id="cd">0</strong></div>
+<div class="stat"><small>STATUS</small><strong>Active</strong></div>
+</div>
+<div class="box">
+<div class="bhead"><h3>Technical Stack & Skills</h3></div>
+<span class="tag">C Programming</span><span class="tag">Functions & Algorithms</span>
+<span class="tag">Pseudocode & Flowcharts</span><span class="tag">HTML5</span>
+<span class="tag">CSS3</span><span class="tag">JavaScript</span>
+</div>
+<div class="box">
+<div class="bhead"><h3>Featured coding projects & files</h3><button class="bsm" onclick="go('documents')">View all files</button></div>
+<div id="rlist"></div>
+</div>
+<div class="box">
+<div class="bhead"><h3>Student developer profile</h3></div>
+<div class="row"><strong>Gabriel Okwiri Odhiambo</strong><span>Full Name · Degree</span></div>
+<div class="row"><strong>CIT-222-075/2026</strong><span>Registration Number</span></div>
+<div class="row"><strong>Bachelor of Science in Computer Technology</strong><span>Course / Program</span></div>
+<div class="row"><strong>Multimedia University of Kenya</strong><span>University</span></div>
+<div class="row"><strong>okwirigabriel2007@gmail.com</strong><span>Contact Email</span></div>
+</div>
+</div>
+<div id="v-list" style="display:none">
+<div class="box">
+<div class="bhead"><h3 id="lhead">Items</h3><button class="btn" id="abtn">+ Add / Import</button></div>
+<div id="flist"></div>
+</div>
+</div>
+<footer>© 2026 Gabriel Okwiri Odhiambo · CIT-222-075/2026 · Multimedia University of Kenya</footer>
+</main>
+<div class="mod" id="mod">
+<div class="mbox">
+<h3>Add Work or Import Document</h3>
+<select id="cat">
+<option value="project">Coding Project</option>
+<option value="assignment">Lab Assignment</option>
+<option value="document">Image / PDF Document</option>
+<option value="certificate">Certification</option>
+</select>
+<input id="ititle" placeholder="Title (e.g., Grade System Flowchart)">
+<input id="iunit" placeholder="Unit / File Type (e.g., C Language, PDF)">
+<textarea id="idesc" rows="2" placeholder="Description or notes..."></textarea>
+<label class="flabel">Import File from Phone (Image, PDF, Doc, .c):</label>
+<input type="file" id="ifile" accept="image/*,.pdf,.doc,.docx,.txt,.c">
+<label class="flabel">Or Paste File Link (Google Drive / GitHub URL):</label>
+<input id="ilink" placeholder="https://...">
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+<button class="bsm" onclick="document.getElementById('mod').classList.remove('open')">Cancel</button>
+<button class="btn" onclick="save()">Save</button>
+</div>
+</div>
+</div>
+<script>
+var cur="overview";
+var items=JSON.parse(localStorage.getItem("go_port_docs_v1"))||[
+{id:1,cat:"project",title:"Student Grade Management System",unit:"C Language",desc:"C console program validating marks (0-100) for three units, calculating averages and assigning grades."},
+{id:2,cat:"project",title:"Interactive Programming Portfolio",unit:"HTML · CSS · JS",desc:"Responsive single-page developer dashboard built with JavaScript and localStorage."},
+{id:3,cat:"assignment",title:"Functions & Simple Interest Calculator",unit:"C Language",desc:"Modular C functions using prototypes and return values to compute simple interest and totals."},
+{id:4,cat:"assignment",title:"Pseudocode & Flowchart Design",unit:"Structured Programming",desc:"Step-by-step pseudocode and control-flow diagrams for grading and arithmetic logic."}
+];
+function card(x,del){
+var d=document.createElement("div");d.className="item";
+var t=document.createElement("div");t.className="itop";
+var h=document.createElement("h4");h.textContent=x.title;
+var r=document.createElement("div");r.style.cssText="display:flex;gap:6px;align-items:center";
+var s=document.createElement("span");s.className="pill";s.textContent=x.unit;
+r.appendChild(s);
+if(del){
+var b=document.createElement("button");b.className="bsm";b.textContent="Delete";
+b.onclick=function(){items=items.filter(function(i){return i.id!==x.id});sync();go(cur)};
+r.appendChild(b);
+}
+t.appendChild(h);t.appendChild(r);
+var p=document.createElement("p");p.textContent=x.desc;
+d.appendChild(t);d.appendChild(p);
+if(x.fileData&&x.fileType&&x.fileType.indexOf("image")===0){
+var img=document.createElement("img");img.src=x.fileData;img.className="att-img";
+d.appendChild(img);
+}
+var bar=document.createElement("div");bar.className="att-bar";
+if(x.fileData){
+var a1=document.createElement("a");a1.href=x.fileData;a1.download=x.fileName||"document";a1.className="bsm";
+a1.textContent="📎 Open / Download " + (x.fileName||"File");
+bar.appendChild(a1);
+}
+if(x.extLink){
+var a2=document.createElement("a");a2.href=x.extLink;a2.target="_blank";a2.className="bsm";
+a2.textContent="🔗 Open External Document";
+bar.appendChild(a2);
+}
+if(bar.children.length>0)d.appendChild(bar);
+return d;
+}
+function sync(){
+try{localStorage.setItem("go_port_docs_v1",JSON.stringify(items))}
+catch(e){alert("Phone browser storage is full! Use a smaller file under 2MB or paste a Google Drive link instead.")}
+var p=items.filter(function(x){return x.cat==="project"});
+var a=items.filter(function(x){return x.cat==="assignment"});
+var d=items.filter(function(x){return x.cat==="document"||x.fileData||x.extLink});
+document.getElementById("cp").textContent=p.length;
+document.getElementById("ca").textContent=a.length;
+document.getElementById("cd").textContent=d.length;
+var rl=document.getElementById("rlist");rl.innerHTML="";
+items.slice(0,4).forEach(function(x){rl.appendChild(card(x,false))});
+}
+function go(t,el){
+cur=t;
+if(el){document.querySelectorAll(".nav").forEach(function(n){n.classList.remove("on")});el.classList.add("on")}
+document.getElementById("side").classList.remove("open");
+if(t==="overview"){document.getElementById("ptitle").textContent="Overview";document.getElementById("v-over").style.display="block";document.getElementById("v-list").style.display="none";return}
+document.getElementById("v-over").style.display="none";document.getElementById("v-list").style.display="block";
+var m={projects:{h:"Coding Projects",c:"project"},assignments:{h:"Lab Assignments",c:"assignment"},documents:{h:"Images & Documents",c:"document"},certificates:{h:"Certifications",c:"certificate"}}[t];
+document.getElementById("ptitle").textContent=m.h;document.getElementById("lhead").textContent=m.h;
+document.getElementById("abtn").onclick=function(){pop(m.c)};
+var fl=document.getElementById("flist");fl.innerHTML="";
+var l=items.filter(function(x){return x.cat===m.c});
+if(!l.length){var e=document.createElement("p");e.style.cssText="color:#64748b;font-size:14px";e.textContent="No items added yet. Tap '+ Add / Import' above.";fl.appendChild(e)}
+else{l.forEach(function(x){fl.appendChild(card(x,true))})}
+}
+function pop(c){
+document.getElementById("cat").value=c;document.getElementById("ititle").value="";
+document.getElementById("iunit").value="";document.getElementById("idesc").value="";
+document.getElementById("ifile").value="";document.getElementById("ilink").value="";
+document.getElementById("mod").classList.add("open");
+}
+function done(fData,fName,fType){
+var t=document.getElementById("ititle").value.trim();if(!t)return;
+items.unshift({id:Date.now(),cat:document.getElementById("cat").value,title:t,unit:document.getElementById("iunit").value.trim()||"Document",desc:document.getElementById("idesc").value.trim(),fileData:fData,fileName:fName,fileType:fType,extLink:document.getElementById("ilink").value.trim()});
+document.getElementById("mod").classList.remove("open");sync();if(cur!=="overview")go(cur);
+}
+function save(){
+var t=document.getElementById("ititle").value.trim();if(!t)return alert("Please enter a title.");
+var fi=document.getElementById("ifile");
+if(fi.files&&fi.files[0]){
+var f=fi.files[0];
+if(f.size>2500000)return alert("File exceeds 2.5MB. Pick a smaller file or paste a Google Drive link.");
+var r=new FileReader();
+r.onload=function(e){done(e.target.result,f.name,f.type)};
+r.readAsDataURL(f);
+}else{done(null,null,null)}
+}
+sync();
+</script>
+</body>
+</html>
